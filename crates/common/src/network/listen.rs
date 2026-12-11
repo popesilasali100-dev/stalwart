@@ -381,7 +381,7 @@ impl Listeners {
         });
 
         // Drop privileges
-        #[cfg(not(target_env = "msvc"))]
+        #[cfg(unix)]
         {
             if let Ok(run_as_user) = std::env::var("RUN_AS_USER") {
                 let mut pd = privdrop::PrivDrop::default()
