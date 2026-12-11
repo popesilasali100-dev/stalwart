@@ -395,7 +395,7 @@ fn configure_socket(socket: &TcpSocket, listener: &NetworkListener) -> Result<()
         .set_reuseaddr(listener.socket_reuse_address)
         .map_err(|err| format!("Failed to set SO_REUSEADDR: {err}"))?;
 
-    #[cfg(not(target_env = "msvc"))]
+    #[cfg(unix)]
     socket
         .set_reuseport(listener.socket_reuse_port)
         .map_err(|err| format!("Failed to set SO_REUSEPORT: {err}"))?;
