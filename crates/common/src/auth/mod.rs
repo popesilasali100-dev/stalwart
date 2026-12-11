@@ -94,6 +94,7 @@ pub const DOMAIN_FLAG_SUB_ADDRESSING_LOCAL_LOOKUP: u8 = 1 << 5;
 // SPDX-SnippetBegin
 // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
 // SPDX-License-Identifier: LicenseRef-SEL
+#[cfg(feature = "enterprise")]
 pub const DOMAIN_FLAG_SCIM_PROVISIONING: u8 = 1 << 2;
 // SPDX-SnippetEnd
 
@@ -457,6 +458,7 @@ impl DomainCache {
     // SPDX-SnippetBegin
     // SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
     // SPDX-License-Identifier: LicenseRef-SEL
+    #[cfg(feature = "enterprise")]
     #[inline]
     pub fn allows_scim_provisioning(&self) -> bool {
         (self.flags & DOMAIN_FLAG_SCIM_PROVISIONING) != 0
