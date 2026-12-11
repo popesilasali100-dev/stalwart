@@ -42,7 +42,7 @@ rustls = { version = "0.23.46", default-features = false, features = ["std", "aw
 [target.'cfg(all(target_arch = "x86_64", any(target_os = "linux", target_os = "freebsd")))'.dependencies]
 libc = "0.2.191"
 
-[target.'cfg(not(any(target_env = "msvc", target_os = "freebsd")))'.dependencies]
+[target.'cfg(not(any(target_env = "msvc", target_os = "freebsd", target_os = "windows")))'.dependencies]
 tikv-jemallocator = "0.7"
 
 [target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
