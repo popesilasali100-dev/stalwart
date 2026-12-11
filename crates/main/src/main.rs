@@ -35,10 +35,10 @@ mod reload;
 #[cfg(feature = "dev_mode")]
 pub mod test_data;
 
-#[cfg(not(any(target_env = "msvc", target_os = "freebsd")))]
+#[cfg(not(any(target_env = "msvc", target_os = "freebsd", target_os = "windows")))]
 use tikv_jemallocator::Jemalloc;
 
-#[cfg(not(any(target_env = "msvc", target_os = "freebsd")))]
+#[cfg(not(any(target_env = "msvc", target_os = "freebsd", target_os = "windows")))]
 #[global_allocator]
 static GLOBAL: Jemalloc = Jemalloc;
 
